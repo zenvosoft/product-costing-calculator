@@ -1,0 +1,13 @@
+{{define "c4"}}{{printf "%.4f" .}}{{end}}
+
+{{define "state"}}{{if eq . "standard"}}{{badge "good" "Standard"}}{{else if eq . "draft"}}{{badge "info" "Draft"}}{{else}}{{badge "muted" "Replaced"}}{{end}}{{end}}
+
+{{define "change"}}{{if gt . 0.0}}+{{end}}{{pct .}}{{end}}
+
+{{define "history"}}
+<details class="card"><summary>History ({{len .}})</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>When</th><th>Who</th><th>Action</th><th>Detail</th></tr></thead>
+<tbody>{{range .}}<tr><td>{{datetime .CreatedAt}}</td><td>{{.Actor}}</td><td>{{.Action}}</td><td>{{.Detail}}</td></tr>
+{{else}}<tr><td colspan="4" class="empty">No history.</td></tr>{{end}}</tbody></table></div></details>
+{{end}}

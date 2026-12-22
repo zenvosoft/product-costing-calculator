@@ -1,0 +1,6 @@
+{{define "content"}}
+<h1>{{if .D.ID}}Edit work centre{{else}}New work centre{{end}}</h1>
+{{formerror .D.F}}
+<form method="post" class="card">{{csrf $}}<div class="form-grid">{{input .D.F "code" "Code" "text" "required" "maxlength=40"}}{{input .D.F "name" "Name" "text" "required" "maxlength=120"}}{{input .D.F "labour" "Labour rate per person and hour, with all wage costs" "number" "min=0" "step=any"}}{{input .D.F "machine" "Machine rate per hour" "number" "min=0" "step=any"}}</div>{{checkbox .D.F "active" "Active"}}<p class="hint">A new rate changes drafts and the comparison with today at once. Standards keep their result.</p>
+<button type="submit">Save</button> <a class="button ghost" href="/centres">Cancel</a></form>
+{{end}}

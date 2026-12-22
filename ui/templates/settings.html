@@ -1,0 +1,7 @@
+{{define "content"}}{{$d := .D}}
+<h1>Settings</h1>
+{{formerror $d.F}}
+<div class="grid two"><section class="card"><h2>Company</h2><form method="post">{{csrf $}}{{input $d.F "currency" "Currency of all results (three letters)" "text" "required" "maxlength=3"}}{{input $d.F "overhead" "Overhead for new calculations in % on labour and machines" "number" "min=0" "step=any"}}{{input $d.F "drift" "Ask for attention when a cost moves by this % from its standard" "number" "required" "min=0" "max=100" "step=any"}}<button type="submit">Save</button></form></section>
+<section class="card"><h2>Foreign currencies</h2><table><thead><tr><th>Currency</th><th class="num">{{$d.Settings.Currency}} for one unit</th><th>Since</th></tr></thead><tbody>{{range $d.List}}<tr><td>{{.Code}}</td><td class="num">{{.Rate}}</td><td>{{date .UpdatedAt}}</td></tr>{{else}}<tr><td colspan="3" class="empty">None. Add one if you buy in a foreign currency.</td></tr>{{end}}</tbody></table>
+<form method="post" action="/currencies" class="inline">{{csrf $}}{{input $d.C "code" "Currency" "text" "required" "maxlength=3"}}{{input $d.C "rate" "Rate" "number" "required" "min=0" "step=any"}}<button type="submit">Save rate</button></form><p class="hint">A known currency gets the new rate. Rates are typed in; the application does not fetch them.</p></section></div>
+{{end}}

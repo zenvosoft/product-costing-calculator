@@ -1,0 +1,7 @@
+{{define "content"}}
+<h1>{{if .D.ID}}Edit channel{{else}}New channel{{end}}</h1>
+{{formerror .D.F}}
+<form method="post" class="card">{{csrf $}}<div class="form-grid">{{input .D.F "name" "Name" "text" "required" "maxlength=60"}}{{input .D.F "tax" "Tax in the price in % (0 = price without tax)" "number" "min=0" "max=100" "step=any"}}{{input .D.F "discount" "Discount off the price in %" "number" "min=0" "max=99" "step=any"}}{{input .D.F "rebate" "Rebate off the invoice in %, paid later" "number" "min=0" "max=99" "step=any"}}{{input .D.F "selling" "Selling cost per unit: freight, picking, commission" "number" "min=0" "step=any"}}{{input .D.F "target" "Target margin in %" "number" "min=0" "max=95" "step=any"}}</div>{{checkbox .D.F "active" "Active"}}
+<p class="hint">Net = price ÷ (1 + tax) × (1 − discount) × (1 − rebate). If a shop sells your product, its margin is a discount off the shelf price.</p>
+<button type="submit">Save</button> <a class="button ghost" href="/channels">Cancel</a></form>
+{{end}}

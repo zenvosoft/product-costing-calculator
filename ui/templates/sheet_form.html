@@ -1,0 +1,7 @@
+{{define "content"}}
+<h1>{{.D.Title}}</h1>
+{{formerror .D.F}}
+<form method="post" class="card">{{csrf $}}<div class="form-grid">{{input .D.F "name" "Name" "text" "required" "maxlength=100" "placeholder=Own filling, 250 ml"}}{{if .D.New}}{{choose .D.F "copy_of" "Copy all costs and settings of" .D.Copies}}{{end}}{{input .D.F "run" "Units started in one run" "number" "required" "min=1" "step=any"}}{{input .D.F "reject" "Rejects in % of the started units" "number" "min=0" "max=99.9" "step=any"}}{{input .D.F "basis" "Material quantities are for this many units" "number" "required" "min=1" "step=any"}}{{if not .D.New}}{{input .D.F "overhead" "Overhead in % on labour and machines" "number" "min=0" "step=any"}}{{end}}</div>{{textarea .D.F "note" "Note, for example the source of the quantities"}}
+{{if .D.New}}<p class="hint">If you copy a calculation, its run, rejects, basis and overhead are used and the entries above are ignored. Otherwise the overhead comes from the settings. You can change everything in the draft.</p>{{end}}
+<button type="submit">Save</button> <a class="button ghost" href="{{.D.Back}}">Cancel</a></form>
+{{end}}

@@ -1,0 +1,5 @@
+{{define "content"}}
+<div class="page-head"><h1>Work centres</h1>{{if can $ "supervisor"}}<a class="button" href="/centres/new">New work centre</a>{{end}}</div>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>Name</th><th class="num">Labour per person and hour</th><th class="num">Machine per hour</th><th>State</th></tr></thead><tbody>{{range .D}}<tr><td>{{if can $ "supervisor"}}<a href="/centres/{{.ID}}/edit">{{.Code}}</a>{{else}}{{.Code}}{{end}}</td><td>{{.Name}}</td><td class="num">{{printf "%.2f" .Labour}}</td><td class="num">{{printf "%.2f" .Machine}}</td><td>{{if .Active}}{{badge "good" "Active"}}{{else}}{{badge "muted" "Not active"}}{{end}}</td></tr>{{else}}<tr><td colspan="5" class="empty">No work centres yet.</td></tr>{{end}}</tbody></table></div>
+<p class="hint">A machine rate usually holds depreciation, energy, maintenance and floor space. Do not enter the same cost in the rate and in the overhead.</p>
+{{end}}

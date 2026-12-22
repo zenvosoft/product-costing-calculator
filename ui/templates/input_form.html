@@ -1,0 +1,6 @@
+{{define "content"}}
+<h1>{{if .D.ID}}Edit input{{else}}New input{{end}}</h1>
+{{formerror .D.F}}
+<form method="post" class="card">{{csrf $}}<div class="form-grid">{{input .D.F "code" "Code" "text" "required" "maxlength=40"}}{{input .D.F "name" "Name" "text" "required" "maxlength=120"}}{{choose .D.F "kind" "Kind" .D.Kinds "required"}}{{choose .D.F "unit" "Unit of measure" .D.Units "required"}}{{input .D.F "supplier" "Supplier" "text" "maxlength=100"}}</div>{{checkbox .D.F "active" "Active"}}
+<button type="submit">Save</button> <a class="button ghost" href="{{if .D.ID}}/inputs/{{.D.ID}}{{else}}/inputs{{end}}">Cancel</a></form>
+{{end}}

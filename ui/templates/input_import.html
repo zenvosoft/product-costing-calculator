@@ -1,0 +1,7 @@
+{{define "content"}}
+<h1>Import inputs and prices</h1>
+{{formerror .D}}
+<form method="post" class="card" enctype="multipart/form-data">{{csrf $}}<div class="field"><label for="file">CSV file</label><input id="file" name="file" type="file" accept=".csv,.txt,text/csv"></div>{{textarea .D "data" "Or paste the lines"}}
+<p class="hint">The first line names the columns: code, name, kind, unit, supplier, price, per, currency, duty, freight, from. Only code is needed for a known input. Units: kg, L, pc, m, m². A price needs its first day in the column from, such as 2027-01-31. If one line is wrong, nothing is imported.</p>
+<button type="submit">Import</button> <a class="button ghost" href="/inputs">Cancel</a></form>
+{{end}}

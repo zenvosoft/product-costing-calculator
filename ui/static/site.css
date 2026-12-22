@@ -1,0 +1,33 @@
+/* Styles specific to the product costing calculator. */
+input.amount{width:7.5rem!important;text-align:right;font-variant-numeric:tabular-nums;padding:.3rem .5rem}
+.lead{color:var(--muted);margin:0 0 1rem}
+.start{margin:0;padding-left:1.25rem}
+.notice{padding:.75rem 1rem;border-radius:8px;margin:0 0 1rem;background:var(--warn-bg);color:var(--warn)}
+.notice.bad{background:var(--bad-bg);color:var(--bad)}
+tr.group th{background:#f7f3f0;color:var(--text);font-size:.9rem;border-top:1px solid var(--line)}
+tfoot th{color:var(--text);font-size:1rem;border-top:2px solid var(--text);border-bottom:0}
+tr.now td{background:var(--good-bg);font-weight:600}
+td small{color:var(--muted)}
+.row-actions{white-space:nowrap}
+.row-actions form{display:inline}
+button.text{background:none;border:0;padding:0;margin-left:.5rem;color:var(--bad);font-weight:400;text-decoration:underline}
+.add{margin-bottom:1.25rem}
+.last{margin-bottom:1rem}
+.card .inline{margin-top:1rem}
+.card>table th,.card>table td{padding:.45rem .4rem}
+.prose{white-space:pre-wrap}
+summary{cursor:pointer;font-weight:600}
+details.card>.table-wrap{margin-top:1rem}
+.filters .check{margin:0 0 .55rem}
+@media (max-width:500px){
+.opt{display:none}
+dl.facts{grid-template-columns:1fr;gap:0}
+dl.facts dd{margin-bottom:.5rem}
+.filters .field,.filters .field input,.filters .field select{width:100%!important}
+th,td{padding:.5rem}
+.hero{padding:2rem .5rem}
+.hero h1{font-size:1.8rem}
+.bar{grid-template-columns:1fr max-content}
+.bar-track{grid-column:1/-1;grid-row:2}
+}
+@media print{details,form.filters,form.last,.row-actions,input.amount{border:0}details,form.filters,form.last,.add,.row-actions{display:none}*{print-color-adjust:exact}}
